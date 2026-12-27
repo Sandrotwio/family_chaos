@@ -20,7 +20,8 @@ object Addresses {
 
     /** Accepts a room number or a full address. Returns null when it is neither. */
     fun resolve(input: String, own: String?): String? {
-        val text = input.trim().removePrefix("http://").substringBefore('/').substringBefore(':')
+        // German number keyboards offer a comma instead of a dot.
+        val text = input.trim().replace(',', '.').removePrefix("http://").substringBefore('/').substringBefore(':')
         val parts = text.split('.')
         fun ok(part: String) = part.length in 1..3 && part.all(Char::isDigit) && part.toInt() <= 255
         return when {

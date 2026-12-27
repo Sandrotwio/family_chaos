@@ -175,6 +175,7 @@ class NetworkTest {
     fun `room numbers and addresses are understood`() {
         assertEquals("192.168.1.42", Addresses.resolve("42", "192.168.1.7"))
         assertEquals("10.0.0.5", Addresses.resolve(" http://10.0.0.5:8787/ ", null))
+        assertEquals("10.0.0.5", Addresses.resolve("10,0,0,5", null))
         listOf("", "abc", "300", "1.2.3", "1.2.3.4.5").forEach { assertNull(it, Addresses.resolve(it, "192.168.1.7")) }
         assertNull(Addresses.resolve("42", null))
         assertFalse(Addresses.roomNumber("192.168.1.42").contains('.'))

@@ -120,7 +120,6 @@ private fun GameScope.Playing(v: BallView, section: Section, fieldModifier: Modi
     var finger by remember { mutableStateOf<Offset?>(null) }
     val closed = v.gates.filter { it.taps > 0 }
     val nowClosed by rememberUpdatedState(closed.map { it.box })
-    val nowFrozen by rememberUpdatedState(frozen)
     val nowTouch by rememberUpdatedState(touch)
 
     val turn = stringResource(R.string.your_turn) + " " + stringResource(if (touch) R.string.drag_ball else R.string.tilt_ball)
@@ -132,20 +131,20 @@ private fun GameScope.Playing(v: BallView, section: Section, fieldModifier: Modi
             onDispose { tilt.stop() }
         }
     }
-    LaunchedEffect(ball) {
+    LaunchedEffect(ball, frozen) {
+        // No frames while paused, to save the battery.
+        if (frozen) return@LaunchedEffect
         var last = 0L
         var askedAt = 0L
         while (true) withFrameNanos { now ->
             val seconds = if (last == 0L) 0f else (now - last) / 1e9f
             last = now
-            if (!nowFrozen) {
-                if (nowTouch) ball.drag(seconds, finger?.x, finger?.y, nowClosed) else ball.tilt(seconds, tilt.right, tilt.down, nowClosed)
-                if (ball.bump > 2.5f) play(Sound.KNOCK, (ball.bump / 10f).coerceAtMost(1f))
-                // Repeats every second until the host has moved the ball on. The host counts it once.
-                if (ball.atExit && nowClosed.isEmpty() && now - askedAt > 1_000_000_000L) {
-                    askedAt = now
-                    send(BallAction.serializer(), BallAction.Exit(v.index))
-                }
+            if (nowTouch) ball.drag(seconds, finger?.x, finger?.y, nowClosed) else ball.tilt(seconds, tilt.right, tilt.down, nowClosed)
+            if (ball.bump > 2.5f) play(Sound.KNOCK, (ball.bump / 10f).coerceAtMost(1f))
+            // Repeats every second until the host has moved the ball on. The host counts it once.
+            if (ball.atExit && nowClosed.isEmpty() && now - askedAt > 1_000_000_000L) {
+                askedAt = now
+                send(BallAction.serializer(), BallAction.Exit(v.index))
             }
             frame = now
         }
