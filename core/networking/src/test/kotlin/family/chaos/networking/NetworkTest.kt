@@ -172,6 +172,22 @@ class NetworkTest {
     }
 
     @Test
+    fun `scan finds the game among silent addresses`() = runBlocking {
+        host.start()
+        // The whole 127.0.0.x block belongs to this computer, so the host answers on each of them.
+        val hits = LanScan.find(listOf("127.0.0.9"), port)
+        assertEquals(253, hits.size)
+        assertEquals("Test", hits.first().info.name)
+        assertFalse(hits.any { it.address == "127.0.0.9" })
+        assertNull(LanScan.ask("127.0.0.1", ServerSocket(0).use { it.localPort }))
+        // Something else on the port must not look like a game.
+        ServerSocket(0).use { other ->
+            Thread { other.accept().use { it.getOutputStream().write("HTTP/1.1 200 OK\r\n\r\n<html>".toByteArray()) } }.start()
+            assertNull(LanScan.ask("127.0.0.1", other.localPort))
+        }
+    }
+
+    @Test
     fun `room numbers and addresses are understood`() {
         assertEquals("192.168.1.42", Addresses.resolve("42", "192.168.1.7"))
         assertEquals("10.0.0.5", Addresses.resolve(" http://10.0.0.5:8787/ ", null))

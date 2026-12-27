@@ -5,15 +5,18 @@ import java.net.NetworkInterface
 
 object Addresses {
     /** The phone's own address in the Wi-Fi or its hotspot, or null when it is in neither. */
-    fun local(): String? = NetworkInterface.getNetworkInterfaces()?.toList().orEmpty()
+    fun local(): String? = all().firstOrNull()
+
+    /** All addresses other phones might reach this one at, the most likely first. */
+    fun all(): List<String> = NetworkInterface.getNetworkInterfaces()?.toList().orEmpty()
         .filter { runCatching { it.isUp && !it.isLoopback && !it.isPointToPoint }.getOrDefault(false) }
         // Mobile data and VPN addresses are of no use to the other phones.
         .filterNot { nic -> MOBILE.any { nic.name.startsWith(it) } }
         .sortedBy { nic -> PREFERRED.indexOfFirst { nic.name.startsWith(it) }.let { if (it < 0) PREFERRED.size else it } }
         .flatMap { it.inetAddresses.toList() }
         .filterIsInstance<Inet4Address>()
-        .firstOrNull { it.isSiteLocalAddress }
-        ?.hostAddress
+        .filter { it.isSiteLocalAddress }
+        .mapNotNull { it.hostAddress }
 
     /** Short number people can read out: the last part of the address. */
     fun roomNumber(address: String): String = address.substringAfterLast('.')
@@ -32,5 +35,6 @@ object Addresses {
     }
 
     private val MOBILE = listOf("rmnet", "ccmni", "pdp", "tun", "ppp", "dummy", "v4-")
-    private val PREFERRED = listOf("wlan", "swlan", "ap", "softap", "eth")
+    /** Somebody who switched on the hotspot wants it used, so it comes before the normal Wi-Fi. */
+    private val PREFERRED = listOf("swlan", "softap", "ap", "wlan1", "wlan", "eth")
 }

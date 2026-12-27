@@ -33,6 +33,9 @@
     <string name="searching">Suche Spiele im WLAN …</string>
     <string name="enter_room">Raumnummer eingeben</string>
     <string name="room_hint">Raumnummer oder Adresse</string>
+    <string name="not_found">Kein Spiel gefunden?</string>
+    <string name="not_found_text">Beide Handys müssen im gleichen WLAN sein. Gäste-WLANs blockieren oft die Verbindung zwischen Handys. Dann hilft der Hotspot: Schalte ihn auf dem Haupthandy ein und verbinde die anderen Handys damit.</string>
+    <string name="own_address">Adresse dieses Handys: %1$s</string>
     <string name="connect">Verbinden</string>
     <string name="bad_room">Das ist keine gültige Raumnummer. Sie steht auf dem Haupthandy.</string>
     <string name="connecting">Verbinde …</string>
@@ -64,7 +67,7 @@
     <string name="removed">Dieses Handy wurde aus dem Spiel entfernt.</string>
     <string name="full">Das Spiel ist schon voll.</string>
     <string name="version">Die Handys haben verschiedene Versionen. Bitte überall die gleiche App installieren.</string>
-    <string name="unreachable">Dieses Spiel ist nicht erreichbar. Sind beide Handys im gleichen WLAN?</string>
+    <string name="unreachable">Dieses Spiel ist nicht erreichbar. Entweder sind die Handys nicht im gleichen WLAN, oder das WLAN blockiert Verbindungen zwischen Handys. Dann hilft der Hotspot des Haupthandys.</string>
     <string name="port_taken">Das Spiel konnte nicht gestartet werden. Schliesse andere Apps und versuche es nochmals.</string>
     <string name="home">Zur Startseite</string>
     <string name="next">Weiter</string>

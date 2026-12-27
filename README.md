@@ -18,6 +18,7 @@ No internet, no accounts, no ads, no tracking. German and English.
 2. One **Android** phone taps **Create game**.
 3. Everybody else joins:
    - Android with the app: **Join game**, then tap the game that appears, or type the room number.
+   - No game appears? Guest networks often block connections between phones. Use the hotspot of the host phone.
    - **iPhone, or Android without the app:** scan the QR code on the host with the camera. The game opens in the browser.
 4. The host taps **Start game**.
 

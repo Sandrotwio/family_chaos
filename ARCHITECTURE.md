@@ -84,5 +84,6 @@ Good enough for a living room, not for a hostile network:
 - Many guest networks block traffic between phones. A hotspot solves that.
 - If the host phone stays in the background for long, Android may freeze the app. Guests then see "Connection interrupted" until it returns.
 - If a guest's *app* is closed completely, it joins again as a new device.
+- Games are found in two ways: mDNS, and `LanScan`, which asks the neighbouring addresses (/24) directly because many routers swallow multicast. Neither works when the Wi-Fi isolates its devices.
 - The room number assumes a common home network (/24). Otherwise the full address works.
 - If the host leaves for good, the game ends; there is no host migration.

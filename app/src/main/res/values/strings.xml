@@ -33,6 +33,9 @@
     <string name="searching">Looking for games in the Wi-Fi …</string>
     <string name="enter_room">Enter room number</string>
     <string name="room_hint">Room number or address</string>
+    <string name="not_found">No game found?</string>
+    <string name="not_found_text">Both phones must be in the same Wi-Fi. Guest networks often block connections between phones. A hotspot helps: turn it on on the main phone and connect the other phones to it.</string>
+    <string name="own_address">Address of this phone: %1$s</string>
     <string name="connect">Connect</string>
     <string name="bad_room">That is not a valid room number. It is shown on the main phone.</string>
     <string name="connecting">Connecting …</string>
@@ -64,7 +67,7 @@
     <string name="removed">This phone was removed from the game.</string>
     <string name="full">The game is already full.</string>
     <string name="version">The phones have different versions. Please install the same app everywhere.</string>
-    <string name="unreachable">This game cannot be reached. Are both phones in the same Wi-Fi?</string>
+    <string name="unreachable">This game cannot be reached. Either the phones are not in the same Wi-Fi, or the Wi-Fi blocks connections between phones. The hotspot of the main phone helps then.</string>
     <string name="port_taken">The game could not be started. Close other apps and try again.</string>
     <string name="home">Back to start</string>
     <string name="next">Next</string>

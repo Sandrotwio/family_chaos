@@ -16,7 +16,9 @@ import family.chaos.networking.Addresses
 import family.chaos.networking.GameClient
 import family.chaos.networking.GameConnection
 import family.chaos.networking.GameHost
+import family.chaos.networking.LanScan
 import family.chaos.networking.Link
+import family.chaos.platform.FoundGame
 import family.chaos.platform.LocalNetwork
 import family.chaos.platform.SavedSession
 import family.chaos.platform.Settings
@@ -31,8 +33,10 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.IOException
@@ -58,6 +62,16 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     /** A string resource to show as a message, or null. */
     val problem = MutableStateFlow<Int?>(null)
     private var watcher: Job? = null
+
+    /** This phone's own address, kept up to date while creating or joining. */
+    val address = MutableStateFlow<String?>(null)
+    private val scanned = MutableStateFlow<List<FoundGame>>(emptyList())
+    private var scanner: Job? = null
+    private var announcer: Job? = null
+
+    /** Games from both kinds of search, each once. */
+    val found: StateFlow<List<FoundGame>> = combine(scanned, network.found) { a, b -> (a + b).distinctBy { it.address } }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
     init {
         viewModelScope.launch {
@@ -94,22 +108,58 @@ class AppModel(app: Application) : AndroidViewModel(app) {
                 return@launch
             }
             repeat(partners) { newHost.command(HostCommand.AddBot) }
-            network.announce(hostName())
+            announce()
             enter(newHost.local, sendProfile = resume == null)
         }
     }
 
     private fun hostName(): String = settings.value.name.ifBlank { Build.MODEL }
 
+    /** Announces the game, and again whenever the phone gets another address, such as from its hotspot. */
+    private fun announce() {
+        announcer?.cancel()
+        announcer = viewModelScope.launch {
+            var announced: String? = null
+            while (true) {
+                address.value = withContext(Dispatchers.IO) { Addresses.local() }
+                if (address.value != null && address.value != announced) {
+                    announced = address.value
+                    network.announce(hostName(), announced)
+                }
+                delay(3_000)
+            }
+        }
+    }
+
     fun search() {
         screen.value = Screen.JOIN
         network.stayOnWifi()
+        startSearch()
+    }
+
+    private fun startSearch() {
+        stopSearch()
         network.startSearch()
+        scanner = viewModelScope.launch {
+            while (true) {
+                val own = withContext(Dispatchers.IO) { Addresses.all() }
+                address.value = own.firstOrNull()
+                scanned.value = LanScan.find(own).map { FoundGame(it.address, it.info.name, it.address, family.chaos.protocol.Protocol.PORT) }
+                delay(2_000)
+            }
+        }
+    }
+
+    private fun stopSearch() {
+        scanner?.cancel()
+        scanner = null
+        scanned.value = emptyList()
+        network.stopSearch()
     }
 
     fun join(address: String, port: Int) {
         if (connection.value != null) return
-        network.stopSearch()
+        stopSearch()
         val client = GameClient(address, port)
         client.connect()
         enter(client, sendProfile = true)
@@ -147,8 +197,9 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         connection.value = null
         val old = host.value
         host.value = null
+        announcer?.cancel()
         network.stopAnnouncing()
-        network.stopSearch()
+        stopSearch()
         network.leaveWifi()
         speaker.quiet()
         sounds.music(false)
@@ -164,7 +215,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun home() {
-        network.stopSearch()
+        stopSearch()
         network.leaveWifi()
         screen.value = Screen.HOME
     }
@@ -174,12 +225,12 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     fun toBackground() {
         speaker.quiet()
         sounds.music(false)
-        network.stopSearch()
+        stopSearch()
         host.value?.command(HostCommand.Pause(PauseReason.HOST_AWAY))
     }
 
     fun toForeground() {
-        if (screen.value == Screen.JOIN) network.startSearch()
+        if (screen.value == Screen.JOIN) startSearch()
         val h = host.value ?: return
         if (h.local.snapshot.value?.paused == PauseReason.HOST_AWAY) h.command(HostCommand.Resume)
     }

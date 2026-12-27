@@ -32,11 +32,16 @@ Environment: Linux, Android 9 emulator (API 28, software rendering), Chromium wi
 - [x] Ball by tilt (simulated sensor) and by finger
 - [x] Font size 150 %, portrait and landscape (home screen, waiting screen)
 
+Added for 0.1.1:
+
+- [x] App against app on two emulators: joining by address, and finding and joining through the direct search. The emulators share no Wi-Fi, so the host's neighbouring address was simulated by a forwarding rule
+- [x] Search running for over a minute without a crash
+
 ## Not tested yet
 
 These need real phones:
 
-- [ ] Automatic discovery in a real Wi-Fi (mDNS)
+- [ ] Automatic discovery in a real Wi-Fi. **Version 0.1.0 failed here: two Android phones could not join each other.** 0.1.1 adds a direct search; it still has to be confirmed on those phones
 - [ ] Safari on a real iPhone: joining by QR code, sound, speech, locking and unlocking
 - [ ] Phone hotspot, and Wi-Fi without internet access
 - [ ] Sound quality, volume and speech (the emulator ran without audio)

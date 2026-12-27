@@ -11,6 +11,7 @@ import android.net.wifi.WifiManager
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import family.chaos.networking.Addresses
 import family.chaos.protocol.Protocol
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -31,15 +32,17 @@ class LocalNetwork(context: Context) {
     private var search: NsdManager.DiscoveryListener? = null
     private var wifi: ConnectivityManager.NetworkCallback? = null
     private var multicast: WifiManager.MulticastLock? = null
-    private val toResolve = ArrayDeque<NsdServiceInfo>()
+    private val toResolve = ArrayDeque<Pair<NsdServiceInfo, Int>>()
     private var resolving = false
 
-    fun announce(name: String) {
+    /** [address] travels along, because the lookup on the other phone may only yield an IPv6 address. */
+    fun announce(name: String, address: String?) {
         stopAnnouncing()
         val info = NsdServiceInfo().apply {
             serviceName = name
             serviceType = Protocol.SERVICE_TYPE
             port = Protocol.PORT
+            address?.let { setAttribute(ADDRESS, it) }
         }
         val listener = object : NsdManager.RegistrationListener {
             override fun onServiceRegistered(info: NsdServiceInfo) = Unit
@@ -70,7 +73,7 @@ class LocalNetwork(context: Context) {
             override fun onStopDiscoveryFailed(type: String, error: Int) = Unit
             override fun onServiceFound(info: NsdServiceInfo) {
                 main.post {
-                    toResolve += info
+                    toResolve += info to 1
                     resolveNext()
                 }
             }
@@ -85,13 +88,17 @@ class LocalNetwork(context: Context) {
     @Suppress("DEPRECATION")
     private fun resolveNext() {
         if (resolving || search == null) return
-        val info = toResolve.removeFirstOrNull() ?: return
+        val (info, attempt) = toResolve.removeFirstOrNull() ?: return
+        val session = search
         resolving = true
         val done = { result: NsdServiceInfo? ->
             main.post {
-                resolving = false
-                result?.let(::add)
-                resolveNext()
+                // An answer to an earlier search must not disturb the current one.
+                if (search === session) {
+                    resolving = false
+                    if (result != null) add(result) else if (attempt < MAX_LOOKUPS) retry(info, attempt + 1)
+                    resolveNext()
+                }
             }
             Unit
         }
@@ -103,10 +110,23 @@ class LocalNetwork(context: Context) {
         }.onFailure { done(null) }
     }
 
+    /** Lookups fail easily, for example while another app is doing one. */
+    private fun retry(info: NsdServiceInfo, attempt: Int) {
+        val session = search
+        main.postDelayed({
+            if (search === session && session != null) {
+                toResolve += info to attempt
+                resolveNext()
+            }
+        }, RETRY_MS)
+    }
+
     @Suppress("DEPRECATION")
     private fun add(info: NsdServiceInfo) {
         val addresses = if (Build.VERSION.SDK_INT >= 34) info.hostAddresses else listOfNotNull(info.host)
-        val address = addresses.filterIsInstance<Inet4Address>().firstOrNull()?.hostAddress ?: return
+        val address = info.attributes[ADDRESS]?.decodeToString()?.let { Addresses.resolve(it, null) }
+            ?: addresses.filterIsInstance<Inet4Address>().firstOrNull()?.hostAddress
+            ?: return
         val name = info.serviceName.substringBefore(" (")
         mutableFound.value = mutableFound.value.filterNot { it.address == address || it.service == info.serviceName } +
             FoundGame(info.serviceName, name, address, info.port)
@@ -140,5 +160,11 @@ class LocalNetwork(context: Context) {
         wifi?.let { runCatching { connectivity.unregisterNetworkCallback(it) } }
         wifi = null
         connectivity.bindProcessToNetwork(null)
+    }
+
+    private companion object {
+        const val ADDRESS = "ip"
+        const val MAX_LOOKUPS = 8
+        const val RETRY_MS = 1_000L
     }
 }

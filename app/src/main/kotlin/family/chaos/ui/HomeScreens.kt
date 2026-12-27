@@ -49,7 +49,7 @@ fun HomeScreen(canContinue: Boolean, onContinue: () -> Unit, onCreate: () -> Uni
     }
 
 @Composable
-fun JoinScreen(found: List<FoundGame>, onJoin: (FoundGame) -> Unit, onRoom: (String) -> Boolean, onBack: () -> Unit) {
+fun JoinScreen(found: List<FoundGame>, address: String?, onJoin: (FoundGame) -> Unit, onRoom: (String) -> Boolean, onBack: () -> Unit) {
     var room by rememberSaveable { mutableStateOf("") }
     var wrong by rememberSaveable { mutableStateOf(false) }
     val connect = { wrong = !onRoom(room) }
@@ -60,6 +60,7 @@ fun JoinScreen(found: List<FoundGame>, onJoin: (FoundGame) -> Unit, onRoom: (Str
             CircularProgressIndicator()
             Text(stringResource(R.string.searching), style = MaterialTheme.typography.bodyLarge)
         }
+        if (address == null) Text(stringResource(R.string.no_wifi), style = MaterialTheme.typography.titleMedium, color = Palette.berry)
         CardBox {
             Text(stringResource(R.string.enter_room), style = MaterialTheme.typography.titleMedium)
             OutlinedTextField(
@@ -70,6 +71,11 @@ fun JoinScreen(found: List<FoundGame>, onJoin: (FoundGame) -> Unit, onRoom: (Str
                 keyboardActions = KeyboardActions(onGo = { connect() }),
             )
             BigButton(stringResource(R.string.connect), enabled = room.isNotBlank()) { connect() }
+        }
+        CardBox {
+            Text(stringResource(R.string.not_found), style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.not_found_text))
+            address?.let { Text(stringResource(R.string.own_address, it), color = Palette.soft) }
         }
         QuietButton(stringResource(R.string.back), icon = "⬅️", onClick = onBack)
     }

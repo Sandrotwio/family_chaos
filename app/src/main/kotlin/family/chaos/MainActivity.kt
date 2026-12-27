@@ -28,7 +28,6 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import family.chaos.audio.Sound
-import family.chaos.networking.Addresses
 import family.chaos.networking.GameConnection
 import family.chaos.networking.GameHost
 import family.chaos.networking.Link
@@ -40,9 +39,6 @@ import family.chaos.ui.JoinScreen
 import family.chaos.ui.SessionScreen
 import family.chaos.ui.SettingsScreen
 import family.chaos.ui.games.GameScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.withContext
 
 class MainActivity : ComponentActivity() {
     private val model: AppModel by viewModels()
@@ -89,8 +85,9 @@ private fun App(model: AppModel) {
             }
             Screen.JOIN -> {
                 BackHandler(onBack = model::home)
-                val found by model.network.found.collectAsStateWithLifecycle()
-                JoinScreen(found, { model.join(it.address, it.port) }, model::joinRoom, model::home)
+                val found by model.found.collectAsStateWithLifecycle()
+                val address by model.address.collectAsStateWithLifecycle()
+                JoinScreen(found, address, { model.join(it.address, it.port) }, model::joinRoom, model::home)
             }
             Screen.SETTINGS -> {
                 BackHandler(onBack = model::home)
@@ -149,16 +146,7 @@ private fun Session(model: AppModel, connection: GameConnection, host: GameHost?
         if (settings.vibration) view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
     }
 
-    // The address changes when the hotspot or another Wi-Fi is switched on.
-    var address by remember { mutableStateOf<String?>(null) }
-    if (host != null && s?.phase == Phase.LOBBY) {
-        LaunchedEffect(Unit) {
-            while (true) {
-                address = withContext(Dispatchers.IO) { Addresses.local() }
-                delay(3_000)
-            }
-        }
-    }
+    val address by model.address.collectAsStateWithLifecycle()
 
     val scope = s?.let {
         GameScope(
