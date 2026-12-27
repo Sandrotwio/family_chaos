@@ -99,8 +99,8 @@
     <string name="gate_open">The gate is open. Thank you!</string>
     <string name="coming_next">You are next!</string>
     <string name="reset_ball">Reset</string>
-    <string name="use_finger">Use a finger</string>
-    <string name="use_tilt">Use tilting</string>
+    <string name="use_finger">Finger</string>
+    <string name="use_tilt">Tilt</string>
     <string name="listen">Listen carefully!</string>
     <string name="play_now">Play the melody!</string>
     <string name="others_turn">Somebody else is playing now.</string>

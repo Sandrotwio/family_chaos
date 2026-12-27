@@ -99,8 +99,8 @@
     <string name="gate_open">Tor ist offen. Danke!</string>
     <string name="coming_next">Du bist als Nächstes dran!</string>
     <string name="reset_ball">Zurücksetzen</string>
-    <string name="use_finger">Mit dem Finger</string>
-    <string name="use_tilt">Mit Kippen</string>
+    <string name="use_finger">Finger</string>
+    <string name="use_tilt">Kippen</string>
     <string name="listen">Hört gut zu!</string>
     <string name="play_now">Spielt die Melodie nach!</string>
     <string name="others_turn">Jetzt spielt jemand anderes.</string>
