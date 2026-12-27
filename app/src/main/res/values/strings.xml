@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Family Chaos</string>
+    <string name="create_game">Create game</string>
+    <string name="join_game">Join game</string>
+    <string name="settings">Settings</string>
+    <string name="continue_game">Continue game</string>
+    <string name="practice">Practise alone</string>
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+    <string name="name">Team name</string>
+    <string name="people">How many people share this phone?</string>
+    <string name="fewer">Fewer</string>
+    <string name="more">More</string>
+    <string name="ready">Ready</string>
+    <string name="is_ready">Ready! Starting soon</string>
+    <string name="state_ready">ready</string>
+    <string name="state_waiting">not ready yet</string>
+    <string name="away">away</string>
+    <string name="practice_partner">Practice partner</string>
+    <string name="wait_start">The game starts on the main phone.</string>
+    <string name="wait_host">Just a moment …</string>
+    <string name="start_game">Start game</string>
+    <string name="start_anyway">Start now</string>
+    <string name="need_players">You need at least two phones. Or add a practice partner.</string>
+    <string name="add_partner">Add practice partner</string>
+    <string name="remove">Remove</string>
+    <string name="room">Room %1$s</string>
+    <string name="join_app">With the app: same Wi-Fi, then tap “Join game”.</string>
+    <string name="join_browser">No app, or an iPhone: scan this code with the camera.</string>
+    <string name="qr">QR code for joining in the browser</string>
+    <string name="no_wifi">This phone is not in a Wi-Fi network. Join a Wi-Fi network or turn on the hotspot.</string>
+    <string name="searching">Looking for games in the Wi-Fi …</string>
+    <string name="enter_room">Enter room number</string>
+    <string name="room_hint">Room number or address</string>
+    <string name="connect">Connect</string>
+    <string name="bad_room">That is not a valid room number. It is shown on the main phone.</string>
+    <string name="connecting">Connecting …</string>
+    <string name="customise">Change the game</string>
+    <string name="games">Games</string>
+    <string name="rounds">Rounds</string>
+    <string name="difficulty">Difficulty</string>
+    <string name="mode">Game mode</string>
+    <string name="easy">Easy</string>
+    <string name="normal">Normal</string>
+    <string name="advanced">Hard</string>
+    <string name="cooperative">All together</string>
+    <string name="teams">Teams</string>
+    <string name="chaos">Chaos</string>
+    <string name="round_of">Round %1$d of %2$d</string>
+    <string name="person">Person %1$d is next. Pass the phone on!</string>
+    <string name="read_again">Read it again</string>
+    <string name="pause">Break</string>
+    <string name="resume">Continue</string>
+    <string name="repeat_round">Repeat this round</string>
+    <string name="skip_round">Skip this round</string>
+    <string name="end_game">End game</string>
+    <string name="leave_game">Leave game</string>
+    <string name="paused_text">Short break. Back in a moment.</string>
+    <string name="host_away">The main phone is busy for a moment.</string>
+    <string name="lost">Connection interrupted</string>
+    <string name="lost_text">This phone will reconnect by itself. Is it still in the same Wi-Fi?</string>
+    <string name="closed">The game has ended.</string>
+    <string name="removed">This phone was removed from the game.</string>
+    <string name="full">The game is already full.</string>
+    <string name="version">The phones have different versions. Please install the same app everywhere.</string>
+    <string name="unreachable">This game cannot be reached. Are both phones in the same Wi-Fi?</string>
+    <string name="port_taken">The game could not be started. Close other apps and try again.</string>
+    <string name="home">Back to start</string>
+    <string name="next">Next</string>
+    <string name="again">Play again</string>
+    <string name="round_done">Well done!</string>
+    <string name="total">Together you have %1$d stars!</string>
+    <string name="stars">%1$d of 3 stars</string>
+    <string name="final_title">What a team!</string>
+    <string name="your_turn">It is your turn!</string>
+    <string name="bravo">Bravo!</string>
+    <string name="game_animalchaos">Animal Chaos</string>
+    <string name="game_rollingball">Rolling Ball</string>
+    <string name="game_orchestra">Crazy Orchestra</string>
+    <string name="game_freestyle">Free Play</string>
+    <string name="how_animalchaos">One team sees a picture and makes the sound. Everybody else taps the right picture.</string>
+    <string name="how_rollingball">Tilt your phone carefully and roll the ball into the hole. Then it rolls to the next phone. If you are waiting, you open the gates.</string>
+    <string name="how_orchestra">Listen carefully. Then play the melody together.</string>
+    <string name="how_freestyle">Every phone is an instrument. Play whatever you like.</string>
+    <string name="make_sound">Make this sound!</string>
+    <string name="other_picture">Another picture</string>
+    <string name="show_answer">Show answer</string>
+    <string name="what_is_it">What do you hear?</string>
+    <string name="listen_to">%1$s is making a sound.</string>
+    <string name="solved_wait">Correct! Wait for the others.</string>
+    <string name="it_was">That was it!</string>
+    <string name="guessed">%1$d of %2$d guessed it</string>
+    <string name="tilt_ball">Tilt your phone carefully!</string>
+    <string name="drag_ball">Drag the ball into the hole!</string>
+    <string name="wait_gate">A gate is still closed. Call your helpers!</string>
+    <string name="ball_at">The ball is with %1$s.</string>
+    <string name="open_gate">Open the gate!</string>
+    <string name="gate_open">The gate is open. Thank you!</string>
+    <string name="coming_next">You are next!</string>
+    <string name="reset_ball">Reset</string>
+    <string name="use_finger">Use a finger</string>
+    <string name="use_tilt">Use tilting</string>
+    <string name="listen">Listen carefully!</string>
+    <string name="play_now">Play the melody!</string>
+    <string name="others_turn">Somebody else is playing now.</string>
+    <string name="listen_again">Listen again</string>
+    <string name="freestyle_go">Play whatever you like!</string>
+    <string name="finish">Done</string>
+    <string name="volume_sounds">Sounds</string>
+    <string name="volume_speech">Reading aloud</string>
+    <string name="volume_music">Music</string>
+    <string name="vibration">Vibration</string>
+    <string name="calm">Less motion</string>
+    <string name="touch_ball">Steer the ball with a finger</string>
+    <string name="no_speech">This phone cannot read aloud. The game also shows everything as pictures.</string>
+    <string name="trophies">Your awards</string>
+    <string name="no_trophies">Play a game and collect awards!</string>
+    <string name="prompt_cow">Cow</string>
+    <string name="prompt_pig">Pig</string>
+    <string name="prompt_horse">Horse</string>
+    <string name="prompt_sheep">Sheep</string>
+    <string name="prompt_rooster">Rooster</string>
+    <string name="prompt_duck">Duck</string>
+    <string name="prompt_lion">Lion</string>
+    <string name="prompt_monkey">Monkey</string>
+    <string name="prompt_elephant">Elephant</string>
+    <string name="prompt_wolf">Wolf</string>
+    <string name="prompt_owl">Owl</string>
+    <string name="prompt_dog">Dog</string>
+    <string name="prompt_cat">Cat</string>
+    <string name="prompt_frog">Frog</string>
+    <string name="prompt_bee">Bee</string>
+    <string name="prompt_snake">Snake</string>
+    <string name="prompt_mouse">Mouse</string>
+    <string name="prompt_train">Train</string>
+    <string name="prompt_ambulance">Ambulance</string>
+    <string name="prompt_motorbike">Motorbike</string>
+    <string name="prompt_helicopter">Helicopter</string>
+    <string name="prompt_tractor">Tractor</string>
+    <string name="prompt_car">Car</string>
+    <string name="prompt_alarm_clock">Alarm clock</string>
+    <string name="prompt_phone">Telephone</string>
+    <string name="prompt_bell">Bell</string>
+    <string name="prompt_drum">Drum</string>
+    <string name="prompt_trumpet">Trumpet</string>
+    <string name="prompt_baby">Baby</string>
+    <string name="instrument_drum">Drum</string>
+    <string name="instrument_piano">Piano</string>
+    <string name="instrument_bell">Bell</string>
+    <string name="instrument_tambourine">Tambourine</string>
+    <string name="instrument_xylophone">Xylophone</string>
+    <string name="instrument_triangle">Triangle</string>
+    <string name="award_animal_experts">Animal Experts</string>
+    <string name="award_ball_masters">Ball Masters</string>
+    <string name="award_family_orchestra">Family Orchestra</string>
+    <string name="award_perfect_teamwork">Perfect Teamwork</string>
+    <string name="award_everyone_participated">Everyone Participated</string>
+    <string-array name="avatar_names">
+        <item>Fox</item>
+        <item>Bear</item>
+        <item>Panda</item>
+        <item>Rabbit</item>
+        <item>Koala</item>
+        <item>Tiger</item>
+        <item>Penguin</item>
+        <item>Turtle</item>
+        <item>Octopus</item>
+        <item>Butterfly</item>
+        <item>Whale</item>
+        <item>Dolphin</item>
+        <item>Ladybird</item>
+        <item>Squirrel</item>
+        <item>Hamster</item>
+        <item>Crab</item>
+        <item>Chick</item>
+        <item>Unicorn</item>
+        <item>Snail</item>
+        <item>Fish</item>
+    </string-array>
+</resources>

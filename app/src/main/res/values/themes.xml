@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ground">#E9F2F5</color>
+    <color name="sun">#FFC93C</color>
+    <style name="Theme.FamilyChaos" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/ground</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

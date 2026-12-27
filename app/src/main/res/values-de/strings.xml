@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Family Chaos</string>
+    <string name="create_game">Spiel erstellen</string>
+    <string name="join_game">Mitspielen</string>
+    <string name="settings">Einstellungen</string>
+    <string name="continue_game">Weiterspielen</string>
+    <string name="practice">Alleine üben</string>
+    <string name="back">Zurück</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="name">Teamname</string>
+    <string name="people">Wie viele spielen an diesem Handy?</string>
+    <string name="fewer">Weniger</string>
+    <string name="more">Mehr</string>
+    <string name="ready">Bereit</string>
+    <string name="is_ready">Bereit! Gleich gehts los</string>
+    <string name="state_ready">bereit</string>
+    <string name="state_waiting">noch nicht bereit</string>
+    <string name="away">kurz weg</string>
+    <string name="practice_partner">Übungspartner</string>
+    <string name="wait_start">Das Spiel startet auf dem Haupthandy.</string>
+    <string name="wait_host">Gleich gehts weiter …</string>
+    <string name="start_game">Spiel starten</string>
+    <string name="start_anyway">Jetzt starten</string>
+    <string name="need_players">Es braucht mindestens zwei Handys. Oder füge einen Übungspartner hinzu.</string>
+    <string name="add_partner">Übungspartner hinzufügen</string>
+    <string name="remove">Entfernen</string>
+    <string name="room">Raum %1$s</string>
+    <string name="join_app">Mit der App: gleiches WLAN, auf «Mitspielen» tippen.</string>
+    <string name="join_browser">Ohne App oder mit iPhone: diesen Code mit der Kamera scannen.</string>
+    <string name="qr">QR-Code zum Mitspielen im Browser</string>
+    <string name="no_wifi">Dieses Handy ist in keinem WLAN. Verbinde es mit einem WLAN oder schalte den Hotspot ein.</string>
+    <string name="searching">Suche Spiele im WLAN …</string>
+    <string name="enter_room">Raumnummer eingeben</string>
+    <string name="room_hint">Raumnummer oder Adresse</string>
+    <string name="connect">Verbinden</string>
+    <string name="bad_room">Das ist keine gültige Raumnummer. Sie steht auf dem Haupthandy.</string>
+    <string name="connecting">Verbinde …</string>
+    <string name="customise">Spiel anpassen</string>
+    <string name="games">Spiele</string>
+    <string name="rounds">Runden</string>
+    <string name="difficulty">Schwierigkeit</string>
+    <string name="mode">Spielart</string>
+    <string name="easy">Leicht</string>
+    <string name="normal">Normal</string>
+    <string name="advanced">Schwer</string>
+    <string name="cooperative">Alle zusammen</string>
+    <string name="teams">Teams</string>
+    <string name="chaos">Chaos</string>
+    <string name="round_of">Runde %1$d von %2$d</string>
+    <string name="person">Jetzt ist Person %1$d dran. Gebt das Handy weiter!</string>
+    <string name="read_again">Nochmals vorlesen</string>
+    <string name="pause">Pause</string>
+    <string name="resume">Weiter</string>
+    <string name="repeat_round">Runde wiederholen</string>
+    <string name="skip_round">Runde überspringen</string>
+    <string name="end_game">Spiel beenden</string>
+    <string name="leave_game">Spiel verlassen</string>
+    <string name="paused_text">Kurze Pause. Gleich gehts weiter.</string>
+    <string name="host_away">Das Haupthandy ist kurz beschäftigt.</string>
+    <string name="lost">Verbindung unterbrochen</string>
+    <string name="lost_text">Dieses Handy verbindet sich gleich wieder. Ist es noch im gleichen WLAN?</string>
+    <string name="closed">Das Spiel ist beendet.</string>
+    <string name="removed">Dieses Handy wurde aus dem Spiel entfernt.</string>
+    <string name="full">Das Spiel ist schon voll.</string>
+    <string name="version">Die Handys haben verschiedene Versionen. Bitte überall die gleiche App installieren.</string>
+    <string name="unreachable">Dieses Spiel ist nicht erreichbar. Sind beide Handys im gleichen WLAN?</string>
+    <string name="port_taken">Das Spiel konnte nicht gestartet werden. Schliesse andere Apps und versuche es nochmals.</string>
+    <string name="home">Zur Startseite</string>
+    <string name="next">Weiter</string>
+    <string name="again">Nochmals spielen</string>
+    <string name="round_done">Gut gemacht!</string>
+    <string name="total">Gemeinsam habt ihr %1$d Sterne!</string>
+    <string name="stars">%1$d von 3 Sternen</string>
+    <string name="final_title">Was für ein Team!</string>
+    <string name="your_turn">Du bist dran!</string>
+    <string name="bravo">Bravo!</string>
+    <string name="game_animalchaos">Tierisches Durcheinander</string>
+    <string name="game_rollingball">Die wandernde Kugel</string>
+    <string name="game_orchestra">Das verrückte Orchester</string>
+    <string name="game_freestyle">Freies Musizieren</string>
+    <string name="how_animalchaos">Ein Team sieht ein Bild und macht das Geräusch. Alle anderen tippen auf das richtige Bild.</string>
+    <string name="how_rollingball">Kippe dein Handy vorsichtig und rolle die Kugel ins Loch. Dann rollt sie zum nächsten Handy. Wer wartet, öffnet die Tore.</string>
+    <string name="how_orchestra">Hört gut zu. Dann spielt ihr die Melodie gemeinsam nach.</string>
+    <string name="how_freestyle">Jedes Handy ist ein Instrument. Spielt, was euch gefällt.</string>
+    <string name="make_sound">Mach dieses Geräusch!</string>
+    <string name="other_picture">Anderes Bild</string>
+    <string name="show_answer">Auflösen</string>
+    <string name="what_is_it">Was hörst du?</string>
+    <string name="listen_to">%1$s macht ein Geräusch.</string>
+    <string name="solved_wait">Richtig! Warte kurz auf die anderen.</string>
+    <string name="it_was">Das war es!</string>
+    <string name="guessed">%1$d von %2$d haben es erraten</string>
+    <string name="tilt_ball">Kippe das Handy vorsichtig!</string>
+    <string name="drag_ball">Ziehe die Kugel ins Loch!</string>
+    <string name="wait_gate">Ein Tor ist noch zu. Ruf den Helfern zu!</string>
+    <string name="ball_at">Die Kugel ist bei %1$s.</string>
+    <string name="open_gate">Tor öffnen!</string>
+    <string name="gate_open">Tor ist offen. Danke!</string>
+    <string name="coming_next">Du bist als Nächstes dran!</string>
+    <string name="reset_ball">Zurücksetzen</string>
+    <string name="use_finger">Mit dem Finger</string>
+    <string name="use_tilt">Mit Kippen</string>
+    <string name="listen">Hört gut zu!</string>
+    <string name="play_now">Spielt die Melodie nach!</string>
+    <string name="others_turn">Jetzt spielt jemand anderes.</string>
+    <string name="listen_again">Nochmals anhören</string>
+    <string name="freestyle_go">Spielt, was euch gefällt!</string>
+    <string name="finish">Fertig</string>
+    <string name="volume_sounds">Geräusche</string>
+    <string name="volume_speech">Vorlesen</string>
+    <string name="volume_music">Musik</string>
+    <string name="vibration">Vibration</string>
+    <string name="calm">Weniger Bewegung</string>
+    <string name="touch_ball">Kugel mit dem Finger steuern</string>
+    <string name="no_speech">Dieses Handy kann nicht vorlesen. Das Spiel zeigt alles auch als Bild.</string>
+    <string name="trophies">Eure Auszeichnungen</string>
+    <string name="no_trophies">Spielt eine Runde und sammelt Auszeichnungen!</string>
+    <string name="prompt_cow">Kuh</string>
+    <string name="prompt_pig">Schwein</string>
+    <string name="prompt_horse">Pferd</string>
+    <string name="prompt_sheep">Schaf</string>
+    <string name="prompt_rooster">Hahn</string>
+    <string name="prompt_duck">Ente</string>
+    <string name="prompt_lion">Löwe</string>
+    <string name="prompt_monkey">Affe</string>
+    <string name="prompt_elephant">Elefant</string>
+    <string name="prompt_wolf">Wolf</string>
+    <string name="prompt_owl">Eule</string>
+    <string name="prompt_dog">Hund</string>
+    <string name="prompt_cat">Katze</string>
+    <string name="prompt_frog">Frosch</string>
+    <string name="prompt_bee">Biene</string>
+    <string name="prompt_snake">Schlange</string>
+    <string name="prompt_mouse">Maus</string>
+    <string name="prompt_train">Zug</string>
+    <string name="prompt_ambulance">Krankenwagen</string>
+    <string name="prompt_motorbike">Motorrad</string>
+    <string name="prompt_helicopter">Helikopter</string>
+    <string name="prompt_tractor">Traktor</string>
+    <string name="prompt_car">Auto</string>
+    <string name="prompt_alarm_clock">Wecker</string>
+    <string name="prompt_phone">Telefon</string>
+    <string name="prompt_bell">Glocke</string>
+    <string name="prompt_drum">Trommel</string>
+    <string name="prompt_trumpet">Trompete</string>
+    <string name="prompt_baby">Baby</string>
+    <string name="instrument_drum">Trommel</string>
+    <string name="instrument_piano">Klavier</string>
+    <string name="instrument_bell">Glocke</string>
+    <string name="instrument_tambourine">Tamburin</string>
+    <string name="instrument_xylophone">Xylofon</string>
+    <string name="instrument_triangle">Triangel</string>
+    <string name="award_animal_experts">Tierexperten</string>
+    <string name="award_ball_masters">Kugelmeister</string>
+    <string name="award_family_orchestra">Familienorchester</string>
+    <string name="award_perfect_teamwork">Perfektes Teamwork</string>
+    <string name="award_everyone_participated">Alle haben mitgemacht</string>
+    <string-array name="avatar_names">
+        <item>Fuchs</item>
+        <item>Bär</item>
+        <item>Panda</item>
+        <item>Hase</item>
+        <item>Koala</item>
+        <item>Tiger</item>
+        <item>Pinguin</item>
+        <item>Schildkröte</item>
+        <item>Krake</item>
+        <item>Schmetterling</item>
+        <item>Wal</item>
+        <item>Delfin</item>
+        <item>Marienkäfer</item>
+        <item>Eichhörnchen</item>
+        <item>Hamster</item>
+        <item>Krabbe</item>
+        <item>Küken</item>
+        <item>Einhorn</item>
+        <item>Schnecke</item>
+        <item>Fisch</item>
+    </string-array>
+</resources>
